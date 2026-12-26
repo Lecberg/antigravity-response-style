@@ -1,21 +1,28 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "response-style",
   "displayName": "Response Style",
   "version": "1.0.0",
-  "author": {
-    "name": "Ryan Ma",
-    "url": "https://github.com/Lecberg"
-  },
-  "homepage": "https://github.com/Lecberg/antigravity-response-style",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Lecberg/antigravity-response-style"
-  },
-  "description": "Choose how Antigravity writes replies with an interactive Response Style picker UI (sidebar & side pane), curated presets, modifiers, custom styles, and live PreInvocation hook injection.",
+  "description": "Pick how Antigravity writes replies with a sidebar/side-pane UI, 8 curated presets, composable modifiers, custom styles, and live hook injection.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Open the Response Style picker",
     "Switch my response style to Direct (No Slop)",
     "Reset my response style back to Default"
+  ],
+  "author": {
+    "name": "Ryan Ma",
+    "url": "https://github.com/Lecberg"
+  },
+  "homepage": "https://github.com/Lecberg/antigravity-response-style",
+  "repository": "https://github.com/Lecberg/antigravity-response-style",
+  "license": "MIT",
+  "keywords": [
+    "response-style",
+    "output-style",
+    "tone",
+    "concise",
+    "presets",
+    "communication"
   ]
 }

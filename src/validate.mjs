@@ -19,15 +19,20 @@ function warn(cond, msg) {
 
 // 1. plugin.json validation
 const ALLOWED_PLUGIN_KEYS = new Set([
+  '$schema',
   'name',
   'displayName',
   'version',
   'description',
   'logo',
   'suggestedPrompts',
+  'skills',
   'author',
   'homepage',
   'repository',
+  'license',
+  'keywords',
+  'extensions',
   'disabled',
 ]);
 
@@ -48,6 +53,15 @@ if (fs.existsSync(pluginJsonPath)) {
   check(typeof manifest.version === 'string' && /^\d+\.\d+\.\d+/.test(manifest.version), 'plugin.json version should be semver');
   warn(Boolean(manifest.author), 'plugin.json author is recommended for publishing');
   warn(Boolean(manifest.repository), 'plugin.json repository URL is recommended before GitHub publish');
+  if (manifest.repository !== undefined) {
+    check(typeof manifest.repository === 'string' && /^https:\/\//.test(manifest.repository), 'plugin.json repository must be an https:// string URL');
+  }
+  if (manifest.license !== undefined) {
+    check(typeof manifest.license === 'string' && manifest.license.trim().length > 0, 'plugin.json license must be a non-empty string');
+  }
+  if (manifest.keywords !== undefined) {
+    check(Array.isArray(manifest.keywords) && manifest.keywords.every((k) => typeof k === 'string' && k.trim().length > 0), 'plugin.json keywords must be an array of strings');
+  }
   if (manifest.logo) {
     const logoPath = path.join(repoRoot, manifest.logo);
     check(fs.existsSync(logoPath), `plugin.json logo not found: ${manifest.logo}`);
