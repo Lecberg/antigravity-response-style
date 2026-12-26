@@ -1,0 +1,23 @@
+﻿{
+    "name":  "antigravity-response-style",
+    "version":  "1.0.0",
+    "description":  "Interactive Response Style picker MCP App and live PreInvocation hook plugin for Google Antigravity.",
+    "type":  "module",
+    "license":  "MIT",
+    "engines":  {
+                    "node":  "\u003e=20.0.0"
+                },
+    "scripts":  {
+                    "build":  "node src/build.mjs",
+                    "build:local":  "node src/build.mjs --sync",
+                    "validate":  "node src/validate.mjs",
+                    "test":  "node test.mjs",
+                    "check":  "npm run build \u0026\u0026 npm run validate \u0026\u0026 npm test"
+                },
+    "devDependencies":  {
+                            "@modelcontextprotocol/ext-apps":  "^2.2.0",
+                            "@modelcontextprotocol/sdk":  "^1.32.3",
+                            "esbuild":  "^0.28.2",
+                            "zod":  "^4.6.7"
+                        }
+}
