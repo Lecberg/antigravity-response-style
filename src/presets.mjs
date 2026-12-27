@@ -322,6 +322,12 @@ export function getAllStyles(state) {
   return [...builtins, ...custom];
 }
 
+export const CHAT_ONLY_SCOPE_BLOCK = `Response Style Scope (Strict — Chat Replies Only):
+- Apply this Response Style and its modifiers ONLY to your direct conversational chat replies to the user.
+- NEVER apply it to content you write, edit, or draft for files or external destinations: source code, comments, READMEs, markdown/docs, specs, configs, commit messages, PR descriptions, issues, emails, Google Docs/Slides/Sheets, chat/Slack messages, or artifacts meant for another audience.
+- Keep code, commands, file paths, identifiers, error strings, and numbers byte-for-byte exact.
+- For any file edit or external draft (whether written via tools or drafted in chat for copy-paste), match the existing file's or target audience's natural language, tone, and format — apply this style only to your own chat message framing it.`;
+
 export function buildEffectivePrompt(state) {
   const all = getAllStyles(state);
   const active = all.find((s) => s.id === state.activeStyleId) || all[0];
@@ -334,23 +340,24 @@ export function buildEffectivePrompt(state) {
 
   const modLines = [];
   if (mods.noPreamble) {
-    modLines.push('- Skip introductory preamble, filler pleasantries, and redundant closing offers.');
+    modLines.push('- In chat replies, skip introductory preamble, filler pleasantries, and redundant closing offers.');
   }
   if (mods.preferBullets) {
-    modLines.push('- Prefer structured bullet points, numbered steps, or compact tables over long prose paragraphs.');
+    modLines.push('- In chat replies, prefer structured bullet points, numbered steps, or compact tables over long prose paragraphs.');
   }
   if (mods.language && mods.language !== 'auto' && mods.language.trim()) {
-    modLines.push(`- Always reply in ${mods.language.trim()} (keep code, commands, file paths, and identifiers in their original form).`);
+    modLines.push(`- Write your chat replies to the user in ${mods.language.trim()} (keep files, drafted docs, external messages, code, commands, file paths, and identifiers in their original or requested language).`);
   }
   if (mods.extraNotes && mods.extraNotes.trim()) {
-    modLines.push(`- Additional user style preference: ${mods.extraNotes.trim()}`);
-  }
-  if (modLines.length > 0 && mods.codeUntouched !== false) {
-    modLines.push('- Never alter code correctness, commands, file paths, or exact technical identifiers for style.');
+    modLines.push(`- Additional chat reply preference: ${mods.extraNotes.trim()}`);
   }
 
   if (modLines.length > 0) {
     parts.push(`Additional Response Style Modifiers:\n${modLines.join('\n')}`);
+  }
+
+  if (parts.length > 0 && mods.codeUntouched !== false) {
+    parts.push(CHAT_ONLY_SCOPE_BLOCK);
   }
 
   const fullText = parts.join('\n\n').trim();

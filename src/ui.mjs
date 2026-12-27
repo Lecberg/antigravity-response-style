@@ -570,8 +570,8 @@ function renderModifiersTab(mods) {
 
         <label class="switch-row">
           <div class="switch-copy">
-            <div class="switch-title">Protect code &amp; technical exactness</div>
-            <div class="switch-desc">Keep code, commands, paths, and identifiers strictly unchanged.</div>
+            <div class="switch-title">Chat replies only (protect files, docs &amp; drafts)</div>
+            <div class="switch-desc">Keep style out of edited files, docs, emails, PRs, external tools, and exact code/commands.</div>
           </div>
           <span class="switch">
             <input type="checkbox" id="mod-code-untouched" ${mods.codeUntouched !== false ? 'checked' : ''} />
@@ -586,7 +586,7 @@ function renderModifiersTab(mods) {
         <div class="control-label-row">
           <div>
             <h2>Reply Language</h2>
-            <div class="meta-text">Keep code and commands unchanged while setting reply prose language.</div>
+            <div class="meta-text">Applies to chat replies only — edited files, docs, and external drafts keep their own language.</div>
           </div>
         </div>
         <div class="chip-grid" role="radiogroup" aria-label="Reply language">

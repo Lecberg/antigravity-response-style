@@ -6,7 +6,7 @@ An interactive **Response Style** picker plugin (MCP App + `PreInvocation` hook 
 
 - **Native-themed picker UI:** Open **Response Style** from the left sidebar (`global` view), the side pane **`+`** menu (`aux_pane`), or by typing `/response-style` in chat.
 - **8 built-in presets with Before vs. After comparisons:** Compare **Default** side-by-side against each preset on the same engineering question before activating.
-- **Composable modifiers:** Toggle *No preamble*, *Prefer bullets & tables*, *Protect code & technical exactness*, reply language, long-chat reinforcement (every 10 or 20 turns), and extra personal instructions.
+- **Composable modifiers:** Toggle *No preamble*, *Prefer bullets & tables*, *Chat replies only (protect files, docs & drafts)*, reply language, long-chat reinforcement (every 10 or 20 turns), and extra personal instructions.
 - **Custom style editor:** Create, clone, edit, and delete your own presets (with two-click delete confirmation).
 - **Zero context bloat:** The `PreInvocation` hook injects the active style once per conversation (or immediately when you switch styles mid-chat, including resetting back to Default).
 - **100% local & private:** Zero network requests, zero telemetry, zero external CDN dependencies.

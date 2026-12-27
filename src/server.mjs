@@ -185,7 +185,10 @@ server.registerTool(
         .object({
           noPreamble: z.boolean().optional(),
           preferBullets: z.boolean().optional(),
-          codeUntouched: z.boolean().optional(),
+          codeUntouched: z
+            .boolean()
+            .optional()
+            .describe('When true (default), strictly confine style and modifiers to chat replies and protect files, docs, external drafts, and code.'),
           reenforceTurns: z.number().int().min(0).max(100).optional(),
           language: z.string().max(60).optional(),
           extraNotes: z.string().max(2000).optional(),

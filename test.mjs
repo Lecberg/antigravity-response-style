@@ -175,7 +175,7 @@ async function testHook() {
   const r6 = await runHook({ hookEventName: 'PreInvocation', conversationId: conv, invocationNum: 6 });
   assert.deepEqual(r6, {}, 'After reset, default should be no-op');
 
-  // 7. Bug #7: Default + active modifiers uses "Default + Modifiers" label
+  // 7. Bug #7: Default + active modifiers uses "Default + Modifiers" label and includes chat-only scope fence
   fs.writeFileSync(
     statePath,
     JSON.stringify({ activeStyleId: 'default', modifiers: { noPreamble: true }, customStyles: [] }),
@@ -186,10 +186,73 @@ async function testHook() {
     r7.injectSteps[0].systemMessage.systemMessage.includes('[Active Response Style: "Default + Modifiers"]'),
     `Unexpected header: ${r7.injectSteps[0].systemMessage.systemMessage.slice(0, 100)}`,
   );
+  assert.ok(
+    r7.injectSteps[0].systemMessage.systemMessage.includes('Response Style Scope (Strict — Chat Replies Only)'),
+    'Default + modifiers should include strict chat-only scope block',
+  );
+
+  // 8. Non-default preset with no other modifiers still includes chat-only scope fence (and keeps clean preset label)
+  assert.ok(
+    r2.injectSteps[0].systemMessage.systemMessage.includes('[Active Response Style: "Caveman"]'),
+    'Preset alone should keep clean preset label',
+  );
+  assert.ok(
+    r2.injectSteps[0].systemMessage.systemMessage.includes('Response Style Scope (Strict — Chat Replies Only)'),
+    'Preset alone should include strict chat-only scope block by default',
+  );
+
+  // 9. Custom style alone also includes chat-only scope fence
+  fs.writeFileSync(
+    statePath,
+    JSON.stringify({
+      activeStyleId: 'custom-terse',
+      modifiers: {},
+      customStyles: [{ id: 'custom-terse', name: 'Custom Terse', prompt: 'Be ultra brief.' }],
+    }),
+  );
+  const r9 = await runHook({ hookEventName: 'PreInvocation', conversationId: 'conv-custom-scope', invocationNum: 1 });
+  assert.equal(r9.injectSteps?.length, 1);
+  assert.ok(
+    r9.injectSteps[0].systemMessage.systemMessage.includes('Response Style Scope (Strict — Chat Replies Only)'),
+    'Custom style alone should include strict chat-only scope block',
+  );
+
+  // 10. Language modifier scopes strictly to chat replies and protects files/external drafts
+  fs.writeFileSync(
+    statePath,
+    JSON.stringify({
+      activeStyleId: 'default',
+      modifiers: { language: 'Simplified Chinese (简体中文)' },
+      customStyles: [],
+    }),
+  );
+  const r10 = await runHook({ hookEventName: 'PreInvocation', conversationId: 'conv-lang-scope', invocationNum: 1 });
+  assert.equal(r10.injectSteps?.length, 1);
+  assert.ok(
+    r10.injectSteps[0].systemMessage.systemMessage.includes('Write your chat replies to the user in Simplified Chinese'),
+    'Language modifier should scope to chat replies',
+  );
+  assert.ok(
+    r10.injectSteps[0].systemMessage.systemMessage.includes('Response Style Scope (Strict — Chat Replies Only)'),
+    'Language modifier should include strict chat-only scope block',
+  );
+
+  // 11. Explicitly disabling codeUntouched omits the chat-only scope block
+  fs.writeFileSync(
+    statePath,
+    JSON.stringify({ activeStyleId: 'executive', modifiers: { codeUntouched: false }, customStyles: [] }),
+  );
+  const r11 = await runHook({ hookEventName: 'PreInvocation', conversationId: 'conv-scope-off', invocationNum: 1 });
+  assert.equal(r11.injectSteps?.length, 1);
+  assert.ok(
+    !r11.injectSteps[0].systemMessage.systemMessage.includes('Response Style Scope (Strict — Chat Replies Only)'),
+    'Disabling codeUntouched should omit the chat-only scope block',
+  );
+
   const hookTmpFiles = fs.readdirSync(tmpStateDir).filter((f) => f.endsWith('.tmp'));
   assert.equal(hookTmpFiles.length, 0, `Hook left .tmp files: ${hookTmpFiles.join(', ')}`);
 
-  console.log('HOOK TEST: PASSED (all 7 lifecycle & header transitions)');
+  console.log('HOOK TEST: PASSED (all 11 lifecycle, header & chat-only scope transitions)');
 }
 
 function testUiBundleAndReadme() {
