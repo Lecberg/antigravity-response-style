@@ -52,7 +52,7 @@ function buildPayload(state) {
 const server = new McpServer(
   {
     name: 'response-style',
-    version: '1.0.0',
+    version: '1.0.1',
   },
   {
     capabilities: {

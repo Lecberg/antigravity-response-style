@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "response-style",
   "displayName": "Response Style",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pick how Antigravity writes replies with a sidebar/side-pane UI, 8 curated presets, composable modifiers, custom styles, and live hook injection.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -1,6 +1,6 @@
 ﻿{
     "name":  "antigravity-response-style",
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "description":  "Interactive Response Style picker MCP App and live PreInvocation hook plugin for Google Antigravity.",
     "type":  "module",
     "license":  "MIT",
